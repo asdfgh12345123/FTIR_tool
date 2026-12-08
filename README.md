@@ -80,7 +80,10 @@ Wavenumber  Intensity
 
 ```bash
 python -m py_compile ftir_core.py ftir_gui.py ftir_tool.py
+python -m unittest discover -s tests -v
 ```
+
+导入测试使用临时生成的虚构数据，不需要实验原始数据或图形界面。它检查波数排序、显式 `%T` 保留、`Abs` 转换，以及没有数值时的报错。若已知仪器导出的单位，建议在文件中明确标注 `##YUNITS=%T` 或 `##YUNITS=Abs`；未标注时程序会根据值推断，低透过率数据尤其不宜只依赖推断。
 
 ## 打包 EXE
 
